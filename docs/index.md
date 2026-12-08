@@ -1,12 +1,4 @@
 
----
-title: Welcome
-tags:
-- GripRx
-- Motor Board
-- EGR 304
----
-
 <center>
 <font size="6">Gabriel Toneser Facchin</font><br>
 as part of<br>

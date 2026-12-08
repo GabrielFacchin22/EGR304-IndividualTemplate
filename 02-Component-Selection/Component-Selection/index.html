@@ -1037,8 +1037,8 @@
 <strong>Team:</strong> 103 – GripRx<br>
 <strong>Project:</strong> Motor Board</p>
 <h2 id="overview">Overview</h2>
-<p>The purpose of this assignment is to evaluate and compare major electronic components for the GripRx Motor Board. The board uses a PIC18F57Q43 microcontroller to control a DC gear motor through an H-bridge motor driver.</p>
-<p>The selection process considers electrical compatibility, performance, cost, power requirements, and ease of integration.</p>
+<p>The purpose of this section is to document the evaluation and final selection of major electronic components for the GripRx Motor Board. The board uses a PIC18F57Q43 microcontroller to control a DC gear motor through an H-bridge motor driver.</p>
+<p>The selection process considered electrical compatibility, performance, cost, power requirements, and ease of integration. All four selected major components were retained in the final design.</p>
 <p>The major components evaluated are:</p>
 <ol>
 <li>DC Gear Motor</li>
@@ -1060,7 +1060,7 @@
 <tr>
 <td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../motor1.jpg" data-desc-position="bottom"><img alt="DFRobot FIT0492-A" src="../motor1.jpg"></a><br> <strong>Option 1: DFRobot FIT0492-A</strong> <br> <strong>Price:</strong> $11.90 each <br> <strong>Voltage:</strong> 12V <br> <strong>Speed:</strong> 50 RPM no-load <br> <strong>Rated torque:</strong> 9 kg-cm <br> <strong>Rated current:</strong> 0.68A <br> <strong>Stall current:</strong> 2.19A <br> <a href="https://www.dfrobot.com/product-1471.html">Product Link</a></td>
 <td>- Lowest price among the compared motors <br> - High rated torque for a geared motor <br> - Low rotational speed suitable for controlled gripping <br> - Metal gearbox for mechanical durability</td>
-<td>- Requires a 12V supply for rated performance <br> - Stall current exceeds the 1A current-limit target in the current block diagram <br> - Relatively heavy at 210g <br> - No integrated position encoder</td>
+<td>- Requires a 12V supply for rated performance <br> - Stall current exceeds the original 1A current-limit target <br> - Relatively heavy at 210g <br> - No integrated position encoder</td>
 </tr>
 <tr>
 <td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../motor2.jpg" data-desc-position="bottom"><img alt="Pololu 50:1 37D" src="../motor2.jpg"></a><br> <strong>Option 2: Pololu 50:1 37D</strong> <br> <strong>Price:</strong> $38.95 each <br> <strong>Voltage:</strong> 12V <br> <strong>Speed:</strong> 200 RPM no-load <br> <strong>Stall torque:</strong> 21 kg-cm (extrapolated) <br> <strong>Stall current:</strong> 5.5A <br> <a href="https://www.pololu.com/product/4743">Product Link</a></td>
@@ -1074,17 +1074,17 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Preliminary Choice:</strong> Option 1 – DFRobot FIT0492-A Metal DC Gear Motor.</p>
-<p><strong>Rationale:</strong> The DFRobot FIT0492-A is the preferred preliminary choice because it provides a useful combination of low output speed, substantial rated torque, and low cost. Its rated torque of 9 kg-cm and rated current of 0.68A make it a promising candidate for the GripRx gripping mechanism. The 50 RPM no-load speed may also help provide controlled opening and closing movement. Compared with the Pololu alternatives, it offers an attractive balance between torque and cost.
-The selected motor is rated for 12V, while the team's planned supply is 9V. Operating at 9V may reduce motor speed and available torque. The team must test the motor under expected gripping loads and verify that the proposed 1A driver current limit provides sufficient torque without causing overheating or excessive stalling.
-The final motor selection will be confirmed after the mechanical design is completed and the required gripping torque is calculated or measured.</p>
+<p><strong>Final Choice:</strong> Option 1 – DFRobot FIT0492-A Metal DC Gear Motor.</p>
+<p><strong>Rationale:</strong> The DFRobot FIT0492-A was selected because it provides a useful combination of low output speed, substantial rated torque, and low cost. Its rated torque of 9 kg-cm, rated current of 0.68A, and no-load speed of 50 RPM made it a suitable candidate for the GripRx gripping mechanism.</p>
+<p>Although the motor is rated for 12V, it was operated using the team's 9V power supply. Operating below its rated voltage may reduce motor speed and available torque.</p>
+<p>The motor was retained in the final design and controlled using forward, reverse, and stop commands. Motor position was estimated using operating time, with HOME and END switches providing travel limits.</p>
 <p><strong>Sources:</strong>
 - <a href="https://www.dfrobot.com/product-1471.html">DFRobot FIT0492-A Manufacturer Specifications</a>
 - <a href="https://www.pololu.com/product/4743">Pololu 50:1 Metal Gearmotor Specifications</a>
 - <a href="https://www.robotshop.com/products/12v-pololu-1501-micro-metal-gearmotor">Pololu 150:1 Micro Metal Gearmotor Listing</a></p>
 <h2 id="2-h-bridge-motor-driver-selection">2. H-Bridge Motor Driver Selection</h2>
 <p><em>Table 2: H-Bridge Motor Driver Comparison</em></p>
-<p>The GripRx Motor Board requires an H-bridge driver to control the direction and speed of a brushed DC gear motor. The driver must support PWM control, operate with the motor supply voltage, and provide adequate current handling and protection against motor startup and stall conditions.</p>
+<p>The GripRx Motor Board requires an H-bridge driver to control the direction of a brushed DC gear motor. The original selection considered PWM capability, motor supply voltage compatibility, current handling, and protection against motor startup and stall conditions.</p>
 <table>
 <thead>
 <tr>
@@ -1097,7 +1097,7 @@ The final motor selection will be confirmed after the mechanical design is compl
 <tr>
 <td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../driver1.jpg" data-desc-position="bottom"><img alt="DRV8871DDAR" src="../driver1.jpg"></a><br> <strong>Option 1: Texas Instruments DRV8871DDAR</strong> <br> <strong>Approximate price:</strong> $2.90 each <br> <strong>Supply voltage:</strong> 6.5–45V <br> <strong>Peak output current:</strong> 3.6A <br> <strong>Package:</strong> 8-pin HSOP <br> <a href="https://www.ti.com/product/DRV8871">Product Link</a></td>
 <td>- Supports bidirectional brushed DC motor control <br> - Supports PWM speed control <br> - Adjustable current regulation using an external resistor <br> - Integrated overcurrent and thermal protection <br> - Relatively simple two-input interface</td>
-<td>- Current limit must be configured correctly <br> - Thermal design limits continuous current <br> - Does not provide the same current feedback capabilities as Option 3 <br> - Current block diagram may need changes to the current-limit setting</td>
+<td>- Current limit must be configured correctly <br> - Thermal design limits continuous current <br> - Does not provide the same current feedback capabilities as Option 3 <br> - Current-limit setting requires verification</td>
 </tr>
 <tr>
 <td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../driver2.jpeg" data-desc-position="bottom"><img alt="DRV8876PWPR" src="../driver2.jpeg"></a><br> <strong>Option 2: Texas Instruments DRV8876PWPR</strong> <br> <strong>Approximate price:</strong> $1.95 each <br> <strong>Supply voltage:</strong> 4.5–37V <br> <strong>Peak output current:</strong> 3.5A <br> <strong>Package:</strong> 16-pin HTSSOP <br> <a href="https://www.ti.com/product/DRV8876">Product Link</a></td>
@@ -1113,10 +1113,10 @@ The final motor selection will be confirmed after the mechanical design is compl
 </table>
 <p><strong>Selected Component:</strong> Option 1 – Texas Instruments DRV8871DDAR.</p>
 <p><strong>Rationale:</strong> The DRV8871DDAR was selected for the GripRx Motor Board because it supports bidirectional brushed DC motor control, PWM speed control, and adjustable current regulation using an external resistor.</p>
-<p>The driver operates over a supply voltage range of 6.5V to 45V, making it compatible with the team's planned 9V DC power supply. Its integrated protection features also make it suitable for motor-control applications.</p>
-<p>The team currently proposes a 1A motor current limit. However, the selected DFRobot FIT0492-A motor has a specified stall current of approximately 2.19A at its rated voltage. The current-limit setting must therefore be verified through calculations and testing to ensure adequate gripping torque.</p>
-<p>The DRV8871DDAR matches the team's updated block diagram and will be used for the motor board schematic and PCB design.
-<strong>Sources:</strong>
+<p>The driver operates over a supply voltage range of 6.5V to 45V, making it compatible with the team's 9V DC power supply. Its integrated protection features also make it suitable for motor-control applications.</p>
+<p>In the final implementation, the PIC18F57Q43 controlled the driver through two digital outputs, RB3 and RD1, allowing forward, reverse, and stop operations.</p>
+<p>The DRV8871DDAR was retained in the final schematic, PCB, and assembled Motor Board.</p>
+<p><strong>Sources:</strong>
 - <a href="https://www.ti.com/product/DRV8871">Texas Instruments DRV8871 Product Information</a>
 - <a href="https://www.ti.com/product/DRV8876">Texas Instruments DRV8876 Product Information</a>
 - <a href="https://www.ti.com/product/DRV8251A">Texas Instruments DRV8251A Product Information</a></p>
@@ -1149,15 +1149,14 @@ The final motor selection will be confirmed after the mechanical design is compl
 </tr>
 </tbody>
 </table>
-<p><strong>Preliminary Choice:</strong> Option 1 – STMicroelectronics L7805ABV-DG.</p>
-<p><strong>Rationale:</strong> The STMicroelectronics L7805ABV-DG is the preferred preliminary voltage regulator because it is already included in the team's design and provides a simple method of generating a regulated 5V supply. Its fixed output voltage, integrated protection features, and straightforward circuit requirements make it a practical choice for the GripRx Motor Board.</p>
-<p>However, the regulator's thermal performance must be evaluated before final selection. Linear regulators dissipate power equal to the voltage difference between the input and output multiplied by the load current:</p>
+<p><strong>Final Choice:</strong> Option 1 – STMicroelectronics L7805ABV-DG.</p>
+<p><strong>Rationale:</strong> The STMicroelectronics L7805ABV-DG was selected because it provides a simple method of generating a regulated 5V supply. Its fixed output voltage, integrated protection features, and straightforward circuit requirements make it a practical choice for the GripRx Motor Board.</p>
+<p>The regulator converts the 9V input into a regulated 5V supply. Linear regulators dissipate power approximately according to the following equation:</p>
 <p>P = (Vin - Vout) x Iout</p>
 <p>For example, with a 9V input, 5V output, and 0.5A load:</p>
 <p>P = (9V - 5V) x 0.5A = 2W</p>
-<p>This represents significant heat dissipation and may require a heatsink or an alternative regulator design.</p>
-<p>The LM2596 switching regulator is a promising alternative because it can generate 5V more efficiently at higher current loads. However, it requires additional components and more careful PCB layout.</p>
-<p>The final regulator choice will depend on the total current required by the 5V electronics, the finalized input supply voltage, the available PCB space, and the thermal requirements. The team must verify that the regulator can safely provide the necessary output current without overheating.</p>
+<p>This example demonstrates the importance of considering heat dissipation when using a linear regulator.</p>
+<p>The L7805ABV-DG was retained in the final Motor Board because of its simple implementation. A switching regulator remains a possible improvement for future hardware versions if greater efficiency or reduced heat dissipation is required.</p>
 <p><strong>Sources:</strong>
 - <a href="https://www.st.com/en/power-management/l78.html">STMicroelectronics L78 Product Information</a>
 - <a href="https://www.st.com/resource/en/datasheet/l78.pdf">STMicroelectronics L78 Datasheet</a>
@@ -1186,7 +1185,7 @@ The final motor selection will be confirmed after the mechanical design is compl
 <tr>
 <td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../supply2.jpeg" data-desc-position="bottom"><img alt="Adafruit 12V 5A Supply" src="../supply2.jpeg"></a><br> <strong>Option 2: Adafruit 12V 5A Switching Power Supply</strong> <br> <strong>Listed price:</strong> $24.95 <br> <strong>Output voltage:</strong> 12V DC <br> <strong>Maximum output current:</strong> 5A <br> <strong>Maximum output power:</strong> 60W <br> <strong>AC input:</strong> 110–220V <br> <strong>Connector:</strong> 5.5mm outer / 2.1mm inner barrel plug <br> <a href="https://www.adafruit.com/product/352">Product Link</a></td>
 <td>- Matches the motor's rated 12V supply <br> - Provides additional current capacity for motor startup and other circuitry <br> - Fixed output voltage avoids adjustment errors <br> - External switching supply <br> - Documented product specifications and connector dimensions</td>
-<td>- Higher listed price <br> - Larger supply than may be necessary <br> - Connector and polarity must match the board <br> - Additional current capacity does not replace motor current limiting <br> - The 5V regulator must be checked for heat dissipation</td>
+<td>- Higher listed price than Option 3 <br> - Larger supply than may be necessary <br> - Connector and polarity must match the board <br> - Additional current capacity does not replace motor current limiting <br> - The 5V regulator must be checked for heat dissipation</td>
 </tr>
 <tr>
 <td><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../supply3.jpeg" data-desc-position="bottom"><img alt="Adafruit Adjustable Supply" src="../supply3.jpeg"></a><br> <strong>Option 3: Adafruit Adjustable 3–12V 5A Power Supply</strong> <br> <strong>Listed price:</strong> $17.50 <br> <strong>Output voltage:</strong> Adjustable from 3V to 12V DC <br> <strong>Maximum rated output current:</strong> 5A <br> <strong>Maximum rated output power at 12V:</strong> 60W <br> <strong>AC input:</strong> 100–240V <br> <strong>Connector:</strong> 5.5mm / 2.1mm barrel plug <br> <a href="https://www.adafruit.com/product/4880">Product Link</a></td>
@@ -1196,27 +1195,27 @@ The final motor selection will be confirmed after the mechanical design is compl
 </tbody>
 </table>
 <p><strong>Selected Power Supply:</strong> 9V DC, 3A Wall Adapter – BestCH.</p>
-<p><strong>Rationale:</strong> The GripRx Motor Board will use a 9V DC power supply with a maximum output current of 3A. This supply matches the team's updated block diagram and will be provided by the professor.</p>
-<p>The 9V supply will power the motor driver and provide input power to the 5V voltage regulator.</p>
-<p>Although the selected DFRobot FIT0492-A motor is rated for 12V, the team plans to operate it at 9V. Operating below its rated voltage may reduce the motor's speed and available torque. Testing will be required to confirm that sufficient gripping force can be achieved.</p>
+<p><strong>Rationale:</strong> The GripRx Motor Board used a 9V DC power supply with a maximum output current of 3A. This supply matched the team's original power requirements and was provided by the professor.</p>
+<p>The 9V supply powered the motor driver and provided input power to the 5V voltage regulator.</p>
+<p>Although the selected DFRobot FIT0492-A motor is rated for 12V, it was operated at 9V. Operating below its rated voltage may reduce the motor's speed and available torque.</p>
 <p>The maximum rated output power is calculated using:</p>
 <p>P = V x I</p>
 <p>P = 9V x 3A = 27W</p>
-<p>This represents the maximum rated output capacity of the power supply, not the actual power consumed by the motor board.</p>
-<p>Before finalizing the circuit, the team must verify the provided adapter's connector dimensions, polarity, voltage regulation, and compatibility with the motor board.</p>
+<p>This represents the maximum rated output capacity of the power supply, not the actual power consumed by the Motor Board.</p>
+<p>The 9V DC, 3A wall adapter was retained in the final system.</p>
 <p><strong>Sources:</strong>
 - <a href="https://www.newegg.com/p/16J-02GJ-003H4">9V 3A Power Adapter – Newegg</a>
 - <a href="https://www.adafruit.com/product/352">Adafruit 12V 5A Switching Power Supply</a>
 - <a href="https://www.adafruit.com/product/4880">Adafruit Adjustable 3–12V 5A Power Supply</a>
 - <a href="https://learn.adafruit.com/power-supplies">Adafruit Power Supply Guide</a></p>
 <h2 id="final-component-selection-summary">Final Component Selection Summary</h2>
-<p>After comparing three alternatives for each major component, the following components were identified as the preliminary selections for the GripRx Motor Board. The selections were based on electrical specifications, compatibility, cost, functionality, and suitability for the proposed gripping mechanism.</p>
+<p>After comparing three alternatives for each major component, all four originally selected components were retained and implemented in the final GripRx Motor Board. The selections were based on electrical specifications, compatibility, cost, functionality, and suitability for the gripping mechanism.</p>
 <p><em>Table 5: Final Component Selection Summary</em></p>
 <table>
 <thead>
 <tr>
 <th>Component</th>
-<th>Preliminary Selection</th>
+<th>Final Selection</th>
 <th>Key Specifications</th>
 <th>Reason for Selection</th>
 </tr>
@@ -1226,51 +1225,60 @@ The final motor selection will be confirmed after the mechanical design is compl
 <td>DC Gear Motor</td>
 <td><strong>DFRobot FIT0492-A</strong></td>
 <td>12V DC; approximately 2.19A stall current</td>
-<td>Provides geared motor operation suitable for the proposed gripping mechanism. Final suitability depends on the required gripping torque and speed.</td>
+<td>Provides geared motor operation for the gripping mechanism.</td>
 </tr>
 <tr>
 <td>H-Bridge Motor Driver</td>
 <td><strong>Texas Instruments DRV8871DDAR</strong></td>
 <td>6.5–45V supply; 3.6A peak output current; adjustable current regulation</td>
-<td>Supports bidirectional motor control and PWM operation while matching the team's updated block diagram.</td>
+<td>Provides bidirectional motor control through two digital inputs.</td>
 </tr>
 <tr>
 <td>5V Voltage Regulator</td>
 <td><strong>STMicroelectronics L7805ABV-DG</strong></td>
 <td>Fixed 5V output; 1.5A rated output current</td>
-<td>Provides a simple method of generating a regulated 5V supply and is already included in the team's preliminary design.</td>
+<td>Provides a simple method of generating a regulated 5V supply.</td>
 </tr>
 <tr>
 <td>DC Power Supply</td>
-<td><strong>9V 3A DC Wall Adapter – Best CH</strong></td>
+<td><strong>9V 3A DC Wall Adapter – BestCH</strong></td>
 <td>9V DC; 3A maximum output current; 27W maximum rated output power</td>
-<td>Matches the team's planned motor board power configuration.</td>
+<td>Provides power to the motor driver and voltage regulator.</td>
 </tr>
 </tbody>
 </table>
 <h3 id="overall-design-considerations">Overall Design Considerations</h3>
-<p>The selected components provide the planned electrical configuration for the GripRx Motor Board. The 9V DC power supply will power the motor driver and provide input power to the 5V linear regulator.</p>
-<p>Several design considerations must be addressed before finalizing the circuit:</p>
+<p>The selected components were implemented in the final GripRx Motor Board. The 9V DC power supply powered the motor driver and provided input power to the 5V linear regulator.</p>
 <ul>
 <li>
-<p><strong>Motor Requirements:</strong> The DFRobot FIT0492-A is rated for 12V but will initially operate from the team's 9V supply. The available gripping torque and operating speed must be verified through testing.</p>
+<p><strong>Motor Requirements:</strong> The DFRobot FIT0492-A is rated for 12V but was operated using the team's 9V supply.</p>
 </li>
 <li>
-<p><strong>Motor Driver Compatibility:</strong> The Texas Instruments DRV8871DDAR is the selected H-bridge driver and matches the updated block diagram. The PIC18F57Q43 will control the driver through PWM and direction signals.</p>
+<p><strong>Motor Driver Compatibility:</strong> The PIC18F57Q43 controlled the DRV8871DDAR through digital outputs RB3 and RD1, allowing forward, reverse, and stop operations.</p>
 </li>
 <li>
-<p><strong>Current Protection:</strong> The motor has a specified stall current of approximately 2.19A at its rated voltage. The proposed 1A driver current limit must be verified to ensure sufficient motor torque while maintaining safe operating conditions.</p>
+<p><strong>Position Control:</strong> Motor position was estimated using operating time, while the HOME and END switches provided travel limits.</p>
 </li>
 <li>
-<p><strong>Voltage Regulation:</strong> The L7805ABV-DG will generate the required 5V supply from the 9V input. Its thermal performance must be evaluated based on the actual current drawn by the 5V electronics.</p>
+<p><strong>Current Protection:</strong> The DRV8871 supports adjustable current regulation. The motor's specified stall current and the driver's current-limit setting remain important considerations for future testing and hardware improvements.</p>
 </li>
 <li>
-<p><strong>Power Supply Compatibility:</strong> The motor board will use a 9V DC, 3A wall adapter provided by the professor. The team must verify the connector, polarity, output specifications, and electrical protection before connecting the board.</p>
+<p><strong>Voltage Regulation:</strong> The L7805ABV-DG generated the required 5V supply from the 9V input. Thermal performance remains an important consideration for future hardware revisions.</p>
+</li>
+<li>
+<p><strong>Power Supply Compatibility:</strong> The Motor Board used the 9V DC, 3A wall adapter provided by the professor.</p>
+</li>
+<li>
+<p><strong>System Integration:</strong> The Motor Board communicated with the Force Board through UART and monitored the FORCE_OK and FORCE_ANA signals.</p>
+</li>
+<li>
+<p><strong>Grounding:</strong> During system integration, motor noise and shared ground connections affected the analog force readings. This demonstrated the importance of proper grounding and connector design.</p>
 </li>
 </ul>
 <h3 id="conclusion">Conclusion</h3>
-<p>The selected components for the GripRx Motor Board are the DFRobot FIT0492-A gear motor, Texas Instruments DRV8871DDAR motor driver, STMicroelectronics L7805ABV-DG voltage regulator, and a 9V 3A DC wall adapter provided by the professor.</p>
-<p>These components match the team's updated block diagram and establish the planned configuration for schematic development, PCB design, and testing. Final electrical and mechanical performance must still be verified.</p>
+<p>All four originally selected major components were retained in the final GripRx Motor Board: the DFRobot FIT0492-A gear motor, Texas Instruments DRV8871DDAR motor driver, STMicroelectronics L7805ABV-DG voltage regulator, and 9V 3A DC wall adapter.</p>
+<p>These components were implemented during schematic design, PCB fabrication, assembly, programming, and system integration.</p>
+<p>The final design provided bidirectional motor control, limit switch monitoring, force signal monitoring, and communication with the Force Board. The experience gained during testing also identified opportunities for future hardware improvements.</p>
 
 
 

@@ -1,3 +1,4 @@
+
 # Power Budget
 
 ## Overview
@@ -6,9 +7,9 @@ This power budget documents the electrical power requirements of the GripRx Moto
 
 The Motor Board controls the resistance-adjustment mechanism using a PIC18F57Q43 Curiosity Nano microcontroller, a DRV8871 H-bridge motor driver, and a DFRobot FIT0492-A DC gear motor.
 
-The design uses a nominal 9 V, 3 A DC power adapter. An L7805ABV-DG linear voltage regulator supplies 5 V to the microcontroller and control electronics.
+The final design uses a nominal 9 V, 3 A DC power adapter. An L7805ABV-DG linear voltage regulator supplies 5 V to the microcontroller and control electronics.
 
-The purpose of this power budget is to estimate the current consumption of the major components, evaluate the available power capacity, and identify electrical and thermal limitations.
+The power budget was used during the design process to estimate the current consumption of the major components, evaluate the available power capacity, select an appropriate power supply, and identify potential electrical and thermal limitations.
 
 ## Power Budget Spreadsheet
 
@@ -16,13 +17,13 @@ The purpose of this power budget is to estimate the current consumption of the m
 
 ![GripRx Component Power Budget](GripRx_Power_Budget_Components.png)
 
-**Figure 1.** Preliminary estimated current consumption of the major GripRx Motor Board components.
+**Figure 1.** Estimated current consumption of the major GripRx Motor Board components.
 
 ### Power Budget Summary
 
 ![GripRx Power Budget Summary](GripRx_Power_Budget_Summary.png)
 
-**Figure 2.** Estimated 9V input current, 25% safety margin, and available adapter capacity.
+**Figure 2.** Estimated 9 V input current, 25% safety margin, and available adapter capacity.
 
 ### Downloadable Spreadsheet
 
@@ -53,13 +54,13 @@ The 27 W value represents the maximum rated output capacity of the adapter, not 
 
 ## Power Budget Table
 
-The following table summarizes the known electrical requirements and the values that still require verification.
+The following table summarizes the electrical requirements of the final Motor Board. Values that depend on operating conditions are identified separately from calculated or published specifications.
 
 | Component | Supply Voltage | Current | Power / Notes |
 |---|---|---|---|
-| PIC18F57Q43 Curiosity Nano | 5 V | To be measured | Depends on operating mode and peripherals |
+| PIC18F57Q43 Curiosity Nano | 5 V | Not experimentally quantified | Depends on operating mode and peripherals |
 | DRV8871 Motor Driver | Nominal 9 V | Depends on operating state | Includes driver losses; motor current accounted for separately |
-| DFRobot FIT0492-A Motor | Nominal 9 V | To be measured | Rated current is 0.68 A at 12 V |
+| DFRobot FIT0492-A Motor | Nominal 9 V | Load dependent | Rated current is 0.68 A at 12 V |
 | L7805ABV-DG Regulator | 9 V input / 5 V output | Depends on logic load | Dissipates excess voltage as heat |
 | HOME Limit Switch Circuit | 5 V | Up to 0.5 mA through R5 | Up to 2.5 mW in pull-up resistor |
 | END Limit Switch Circuit | 5 V | Up to 0.5 mA through R6 | Up to 2.5 mW in pull-up resistor |
@@ -68,7 +69,7 @@ The following table summarizes the known electrical requirements and the values 
 | Green Power LED (D2) | 5 V | Depends on LED forward voltage | Limited by 1 kΩ resistor |
 | Red Debug LED (D3) | GPIO output | Depends on LED forward voltage | Limited by 1 kΩ resistor |
 
-The resistor currents are calculated from the schematic values. Microcontroller and motor operating currents require measurement or additional device specifications.
+The resistor currents were calculated from the schematic values. Microcontroller and motor operating currents depend on the actual operating conditions.
 
 Capacitors are not treated as continuous DC loads because their main purpose is filtering, decoupling, and temporary energy storage.
 
@@ -94,9 +95,9 @@ P = 12 V × 0.68 A
 
 The calculated electrical input at the published rated operating point is 8.16 W. The manufacturer's separate 5 W rating should not be interpreted as the electrical input calculated from the listed voltage and current without further clarification of the rating.
 
-The GripRx Motor Board is designed to operate the motor from a nominal 9 V supply. Therefore, the published 12 V current values cannot be assumed to represent the actual current at 9 V.
+The final GripRx Motor Board operates the motor from a nominal 9 V supply. Therefore, the published 12 V current values cannot be assumed to represent the actual current at 9 V.
 
-The actual motor current will be measured during operation.
+The published motor specifications were used as design references. Actual motor current under different mechanical loads was not quantitatively established in this power budget.
 
 ## Motor Driver Current Regulation
 
@@ -117,6 +118,8 @@ I_TRIP = 64 / 64.9
 Therefore, the nominal current regulation threshold is approximately 0.99 A.
 
 This threshold helps control motor current during high-load conditions. Actual current regulation varies with device tolerances and operating conditions.
+
+The calculated threshold was used to evaluate the expected motor current demand during the design process. It represents a theoretical value rather than an experimentally measured current limit.
 
 ## 5 V Regulator Power Calculation
 
@@ -144,9 +147,9 @@ P_DISS ≈ 4 V × 0.100 A
 
 This example excludes regulator ground current and the voltage drop across the reverse-polarity protection diode.
 
-The actual regulator dissipation depends on the measured 5 V load current and the regulator input voltage.
+The actual regulator dissipation depends on the 5 V load current and the regulator input voltage.
 
-Appropriate thermal management may be necessary.
+This calculation identified regulator heating as a potential design consideration. A more efficient switching regulator could be evaluated in a future hardware revision.
 
 ## Limit Switch Power Calculation
 
@@ -180,17 +183,45 @@ The total pull-up resistor dissipation is:
 
 These currents occur when the corresponding switch contacts pull the signals LOW.
 
+The calculations demonstrate that the limit switch circuits contribute relatively little to the overall power consumption compared with the motor.
+
 ## Safety Margin
 
-A 25% planning margin is considered when evaluating the total expected current consumption.
+A 25% planning margin was considered when evaluating the total expected current consumption.
 
 I_DESIGN = 1.25 × I_EXPECTED
 
-The final expected current must include the motor driver supply current, motor operating demand, regulator input current, and other board loads.
+Using the maximum rated adapter current:
 
-The design should remain within the adapter's 3 A output rating during expected operating conditions.
+3 A = 1.25 × I_EXPECTED
 
-A numerical total with the safety margin will be completed after the operating currents are verified.
+I_EXPECTED = 3 A / 1.25
+
+**I_EXPECTED = 2.4 A**
+
+Therefore, to maintain the selected 25% planning margin, the estimated total input current should not exceed 2.4 A.
+
+The remaining 0.6 A represents the available planning margin relative to the adapter's maximum rated current.
+
+The expected total input current must account for motor and driver demand, regulator input current, and other board loads without double-counting the same current paths.
+
+The selected 9 V, 3 A adapter provides nominal current capacity above the calculated motor driver current regulation threshold. However, the motor current regulation threshold is not equivalent to the total adapter input current.
+
+The complete operating current and safety margin were not experimentally quantified.
+
+## Application of the Power Budget
+
+The power budget was used to support component selection and evaluate the electrical requirements of the GripRx Motor Board.
+
+The motor was identified as the primary electrical load, while the microcontroller, LEDs, limit switches, and other control circuitry represented smaller loads.
+
+The calculations supported the selection of the 9 V, 3 A power adapter and helped identify the importance of motor current regulation and voltage regulator power dissipation.
+
+The selected power adapter, motor driver, and voltage regulator were retained in the final manufactured and assembled Motor Board.
+
+During system integration, grounding and electrical noise were identified as important considerations affecting the reliability of the analog force measurements.
+
+These observations were used to develop recommendations for Hardware V2.0, including improved grounding, motor noise suppression, and evaluation of a more efficient voltage regulator.
 
 ## Conclusions
 
@@ -202,9 +233,13 @@ The 64.9 kΩ current-limit resistor configures the DRV8871 for an approximately 
 
 The limit switch pull-up circuits require relatively little current compared with the motor.
 
-The motor is rated for 12 V operation, while the proposed system uses a 9 V supply. Motor performance and current consumption at 9 V must therefore be verified experimentally.
+The motor is rated for 12 V operation, while the final system uses a nominal 9 V supply. Consequently, its actual current consumption and mechanical performance depend on the applied voltage and operating load.
 
-The final power budget will be confirmed by measuring the motor current, 5 V logic current, regulator temperature, and total adapter current during operation.
+The power budget provided a useful engineering estimate for component selection, power supply sizing, and identification of potential thermal limitations.
+
+Although the Motor Board was manufactured, assembled, and used during system integration, the complete power budget was not experimentally validated through quantitative measurements of total adapter current, motor current, logic current, and regulator temperature.
+
+These measurements would be valuable for validating the power budget and improving future hardware revisions.
 
 ## Resources
 
